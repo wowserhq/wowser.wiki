@@ -4,3 +4,4 @@ M2 | Blending Mode(s) | Render Flags | Shaders | Full Path |
 ---|------------------|--------------|---------|------------
 ArgentCrusade_Banner01.M2|?|?|Combiners_Opaque_AddNA|World\Expansion02\Doodads\Generic\ArgentCrusade\ArgentCrusade_Banner01.M2
 BE_StatueMale.m2|?|?|Combiners_Opaque_Mod|World\EXPANSION01\DOODADS\GENERIC\BLOODELF\STATUES\BE_StatueMale.m2
+SilvermystCrystalBig01.m2|?|?|Combiners_Opaque_Mod2xNA|World\EXPANSION01\DOODADS\SILVERMYST\CRYSTALS\SilvermystCrystalBig01.m2
