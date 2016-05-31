@@ -1,5 +1,3 @@
-# Reference M2s
-
 When working on rendering issues, it's often useful to have a set of M2s handy to check for correctness of rendering. The table below includes notes on shaders, blending modes, and render flags present in various M2s in Wrath of the Lich King.
 
 M2 | Blending Mode(s) | Render Flags | Shaders | Full Path |
