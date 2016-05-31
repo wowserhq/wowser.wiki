@@ -6,3 +6,4 @@ ArgentCrusade_Banner01.M2|?|?|Combiners_Opaque_AddNA|World\Expansion02\Doodads\G
 BE_StatueMale.m2|?|?|Combiners_Opaque_Mod|World\EXPANSION01\DOODADS\GENERIC\BLOODELF\STATUES\BE_StatueMale.m2
 SilvermystCrystalBig01.m2|?|?|Combiners_Opaque_Mod2xNA|World\EXPANSION01\DOODADS\SILVERMYST\CRYSTALS\SilvermystCrystalBig01.m2
 DragonBlight_IceCliff_02.M2|?|?|Combiners_Opaque_AddAlpha_Alpha|World\Expansion02\Doodads\DragonBlight\DragonBlight_IceCliff_02.M2
+Narru_Crystal_Pure.M2|?|?|Combiners_Mod_Opaque|World\EXPANSION01\DOODADS\THEEXODAR\PASSIVEDOODADS\Crystal\Narru_Crystal_Pure.M2
