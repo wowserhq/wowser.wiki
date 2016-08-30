@@ -5,5 +5,6 @@ Y = 0.299 R + 0.587 G + 0.114 B
 ```
 
 See: http://stackoverflow.com/a/596241/6770172
+See: http://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.601-7-201103-I!!PDF-E.pdf
 
 Appears to be used in some more recent (Cata?+) shaders
