@@ -147,19 +147,16 @@ void main()
 
     vec4 fogHeightPlane = pc_fog.heightPlane;
 
-    vec4 t328 = pc_fog.color_and_heightRate;
-    vec3 fogColor = t328.xyz;
-    float fogHeightRate = t328.w;
+    vec3 fogColor = pc_fog.color_and_heightRate.xyz;
+    float fogHeightRate = pc_fog.color_and_heightRate.w;
 
-    vec4 t330 = pc_fog.heightDensity_and_endColor;
-    float fogHeightDensity = t330.x;
-    vec3 fogEndColor = t330.yzw;
+    float fogHeightDensity = pc_fog.heightDensity_and_endColor.x;
+    vec3 fogEndColor = pc_fog.heightDensity_and_endColor.yzw;
 
-    vec4 fogDensityParams = pc_fog.densityParams;
-    float fogStart = fogDensityParams.x;
-    float fogEnd = fogDensityParams.y;
-    float fogDensity = fogDensityParams.z;
-    float fogBias = fogDensityParams.w;
+    float fogStart = pc_fog.densityParams.x;
+    float fogEnd = pc_fog.densityParams.y;
+    float fogDensity = pc_fog.densityParams.z;
+    float fogBias = pc_fog.densityParams.w;
 
     float z_868 = vLength - fogBias;
 
@@ -176,11 +173,10 @@ void main()
 
     vec3 fogTransitionColor = pc_fog2.color.rgb;
 
-    vec4 fogTransitionDensityParams = pc_fog2.densityParams;
-    float fogTransitionStart = fogTransitionDensityParams.x;
-    float fogTransitionEnd = fogTransitionDensityParams.y;
-    float fogTransitionDensity = fogTransitionDensityParams.z;
-    float fogTransitionBias = fogTransitionDensityParams.w;
+    float fogTransitionStart = pc_fog2.densityParams.x;
+    float fogTransitionEnd = pc_fog2.densityParams.y;
+    float fogTransitionDensity = pc_fog2.densityParams.z;
+    float fogTransitionBias = pc_fog2.densityParams.w;
 
     float z_907 = vLength - fogTransitionBias;
 
@@ -201,13 +197,11 @@ void main()
 
     vec3 fogColor_349 = mix(fogColor, fogTransitionColor, vec3(in_vpos.w));
 
-    vec4 t352 = pc_fog.sunAngle_and_sunColor;
-    float sunAngle = t352.x;
-    vec3 sunColor = t352.yzw;
+    float sunAngle = pc_fog.sunAngle_and_sunColor.x;
+    vec3 sunColor = pc_fog.sunAngle_and_sunColor.yzw;
 
-    vec4 t355 = pc_fog.heightColor_and_endFogDistance;
-    vec3 fogHeightColor = t355.xyz;
-    float endFogDistance = t355.w;
+    vec3 fogHeightColor = pc_fog.heightColor_and_endFogDistance.xyz;
+    float endFogDistance = pc_fog.heightColor_and_endFogDistance.w;
 
     float end2_948 = vLength / endFogDistance;
 
