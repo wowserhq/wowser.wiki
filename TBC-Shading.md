@@ -106,19 +106,41 @@ END
 
 ## MapObjOpaque
 
+### Permutation 0
+
 ```arbfp1
 !!ARBfp1.0
+
+TEMP R0;
+
+TEX R0.xyz, fragment.texcoord[0], texture[0], 2D;
+MUL result.color.xyz, fragment.color.primary, R0;
+MOV result.color.w, fragment.color.primary;
+
+END
+```
+
+### Permutation 1
+
+```arbfp1
+!!ARBfp1.0
+
 TEMP R0;
 TEMP R1;
+
 MOV R0.x, fragment.color.primary.w;
 MUL R1.xyz, fragment.color.secondary, R0.x;
 TEX R0.xyz, fragment.texcoord[0], texture[0], 2D;
 MAD result.color.xyz, fragment.color.primary, R0, R1;
 MOV result.color.w, fragment.color.primary;
+
 END
 ```
 
-Theory
+### Ideas
+
+* ```fragment.color.primary```: lighting (both mocv and sun light)
+* ```fragment.color.secondary```: specular term (only seems to be set when LIGHT_ENABLED and SPEC_ENABLED are set in the vertex shader
 
 ```
 main() {
