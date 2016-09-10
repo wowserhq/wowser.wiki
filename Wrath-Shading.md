@@ -9,7 +9,9 @@
 
 OPTION ARB_fog_linear;
 
-PARAM c[1] = { { 2 } };
+PARAM c[1] = {
+  { 2 }
+};
 
 TEMP R0;
 
