@@ -83,16 +83,20 @@ DP3 R0.w, c31[2].xyzx, v18.xyzx;
 DP3 R0.x, R0.yzwy, R0.yzwy;
 RSQ R0.x, R0.x;
 MUL R0.xyz, R0.x, R0.yzwy;
-DP3 R0.x, -c12.xyzx, R0.xyzx;
-MIN R0.x, c0.y, R0.x;
-MAX R0.w, c0.x, R0.x;
-MOV R0.xyz, c10;
-MAD R0.xyz, R0.w, R0.xyzx, c11.xyzx;
-MOV R0.w, c0.y;
-MAD result.color.front.primary, v19, R0, c28[1];
+
+DP3 R0.x, -c12.xyzx, R0.xyzx;                      # R0.x    = dot(-lightDir, normal);
+MIN R0.x, c0.y, R0.x;                              # R0.x    = min(R0.x, 1);
+MAX R0.w, c0.x, R0.x;                              # R0.w    = saturate(dot(-lightDir, normal));
+
+MOV R0.xyz, c10;                                   # R0.xyz  = diffuse.rgb;
+MAD R0.xyz, R0.w, R0.xyzx, c11.xyzx;               # R0.xyz  = (R0.w * diffuse.rgb) + ambient.rgb;
+MOV R0.w, c0.y;                                    # R0.w    = 1.0;
+MAD result.color.front.primary, v19, R0, c28[1];   # primary = (vertex.color * R0) + c28[1];
+
 DP4 result.texcoord[0].x, c6[0], v24;
 DP4 result.texcoord[0].y, c6[1], v24;
 MOV result.texcoord[0].zw, c1.xyxy;
+
 END
 
 # permutation:10 -DBONE_INFLUENCES=0 -DLIGHTS=0 -DLIGHT_ENABLE=1 -DSPEC_ENABLE=0 -DVERTEX_COLOR_ENABLE=1 -DFOG_ENABLE=0
