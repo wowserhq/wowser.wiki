@@ -2,6 +2,43 @@
 
 ## MapObjDiffuse
 
+Permutation 2
+
+```arbfp1
+!!ARBvp1.0
+
+PARAM c1 = { 0, 1, 0, 0 };
+PARAM c0 = { 0, 1, 2, 0 };
+TEMP R0;
+ATTRIB v19 = vertex.color;
+ATTRIB v24 = vertex.texcoord[0];
+ATTRIB v7 = vertex.attrib[7];
+ATTRIB v17 = vertex.weight;
+ATTRIB v18 = vertex.normal;
+ATTRIB v16 = vertex.position;
+PARAM c6[4] = { program.local[6..9] };
+PARAM c2[4] = { program.local[2..5] };
+PARAM c31[3] = { program.local[31..33] };
+
+MOV result.color.front.primary, v19;
+MOV result.color.front.secondary, c0.x;
+MOV result.fogcoord.x, c0.x;
+DP4 R0.x, c31[0], v16;
+DP4 R0.y, c31[1], v16;
+DP4 R0.z, c31[2], v16;
+MOV R0.w, c0.y;
+DP4 result.position.x, c2[0], R0;
+DP4 result.position.y, c2[1], R0;
+DP4 result.position.z, c2[2], R0;
+DP4 result.position.w, c2[3], R0;
+DP4 result.texcoord[0].x, c6[0], v24;
+DP4 result.texcoord[0].y, c6[1], v24;
+MOV result.texcoord[0].zw, c1.xyxy;
+END
+
+# permutation:2 -DBONE_INFLUENCES=0 -DLIGHTS=0 -DLIGHT_ENABLE=0 -DSPEC_ENABLE=0 -DVERTEX_COLOR_ENABLE=1 -DFOG_ENABLE=0
+```
+
 Permutation 30
 
 ```arbfp1
