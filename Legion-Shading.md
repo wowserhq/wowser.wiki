@@ -204,7 +204,6 @@ void main()
     float endFogDistance = pc_fog.heightColor_and_endFogDistance.w;
 
     float end2_948 = vLength / endFogDistance;
-
     float end_950 = (end2_948 * (end2_948 * end2_948));
 
     vec3 heightColor_953 = mix(fogHeightColor, fogEndColor, vec3(clamp(end2_948, 0, 1)));
