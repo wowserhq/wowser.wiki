@@ -62,28 +62,24 @@ out gl_PerVertex
 
 void main()
 {
-    // Block 480
-    vec4 t409 = vec4(in_pos, 1.0);
+    vec3 position_410 = vec4(in_pos, 1.0) * vc_worldView[0];
 
-    vec3 position_410 = (t409 * vc_worldView[0]);
-
-    mat3x3 t417 = mat3x3(
+    mat3x3 worldView = mat3x3(
         vc_worldView[0][0].xyz, 
         vc_worldView[0][1].xyz, 
-        vc_worldView[0][2].xyz);
+        vc_worldView[0][2].xyz
+    );
 
-    out_col0 = vec4(in_col0.xyz, 1.0);
+    out_col0 = vec4(in_col0.rgb, 1.0);
 
-    out_vpos = vec4(position_410, 1.0 - in_col0.w);
+    out_vpos = vec4(position_410, 1.0 - in_col0.a);
 
-    vec3 normal_420 = normalize((in_normal * t417));
+    vec3 normal_420 = normalize((in_normal * worldView));
     out_vnrml = normal_420;
 
-    vec4 t442 = vec4(in_tc0, 0.0, 1.0);
-    out_tc0 = (t442 * vc_texTransform[0]);
+    out_tc0 = vec4(in_tc0, 0.0, 1.0) * vc_texTransform[0];
 
-    vec4 t428 = vec4(position_410, 1.0);
-    gl_Position = (t428 * vc_projection);
+    gl_Position = vec4(position_410, 1.0) * vc_projection;
     gl_Position.y *= -1.0;
 }
 ```
