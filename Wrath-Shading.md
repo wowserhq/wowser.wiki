@@ -14,7 +14,7 @@ MOV result.color.w, fragment.color.primary;
 END
 ```
 
-Theory:
+Theory
 
 ```
 main() {
