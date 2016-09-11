@@ -108,6 +108,15 @@ END
 
 # Pixel Shaders
 
+## MapObj*
+
+### Program Locals
+
+```
+program.local[1]      // ???
+program.local[2]      // ???
+```
+
 ## MapObjOpaque
 
 ### Permutation 0
