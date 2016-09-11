@@ -132,10 +132,10 @@ PARAM c[1] = {
 
 TEMP R0;
 
-TEX R0, fragment.texcoord[0], texture[0], 2D;
-MUL R0, fragment.color.primary, R0;
-MOV result.color.w, R0;
-MUL result.color.xyz, R0, c[0].x;
+TEX R0, fragment.texcoord[0], texture[0], 2D;        // R0 = texture2D(texture[0], fragment.texcoord[0]);
+MUL R0, fragment.color.primary, R0;                  // R0 = fragment.color.primary * R0;
+MOV result.color.w, R0;                              // result.color.a = R0.a;
+MUL result.color.xyz, R0, c[0].x;                    // result.color.rgb = R0.rgb * 2.0;
 
 END
 ```
