@@ -8,6 +8,7 @@
 vertex.attrib[0]       # position
 vertex.attrib[3]       # normal
 vertex.attrib[4]       # color0 (afaict, vertex color)
+vertex.attrib[6]       # texcoord0
 ```
 
 ### Permutation 0
