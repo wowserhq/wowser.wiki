@@ -132,10 +132,10 @@ PARAM c[1] = {
 
 TEMP R0;
 
-TEX R0, fragment.texcoord[0], texture[0], 2D;        // R0 = texture2D(texture[0], fragment.texcoord[0]);
-MUL R0, fragment.color.primary, R0;                  // R0 = fragment.color.primary * R0;
-MOV result.color.w, R0;                              // result.color.a = R0.a;
-MUL result.color.xyz, R0, c[0].x;                    // result.color.rgb = R0.rgb * 2.0;
+TEX R0, fragment.texcoord[0], texture[0], 2D;       // R0 = texture2D(texture[0], fragment.texcoord[0]);
+MUL R0, fragment.color.primary, R0;                 // R0 = fragment.color.primary * R0;
+MOV result.color.w, R0;                             // result.color.a = R0.a;
+MUL result.color.xyz, R0, c[0].x;                   // result.color.rgb = R0.rgb * 2.0;
 
 END
 ```
@@ -154,13 +154,13 @@ PARAM c[3] = {
 
 TEMP R0;
 
-TEX R0, fragment.texcoord[0], texture[0], 2D;
-MUL R0.w, fragment.color.primary, R0;
-MOV result.color.w, R0;
-MUL R0.xyz, fragment.color.primary, R0;
-SLT R0.w, R0, c[2];
-MUL result.color.xyz, R0, c[0].x;
-KIL -R0.w;
+TEX R0, fragment.texcoord[0], texture[0], 2D;       // R0 = texture2D(texture[0], fragment.texcoord[0]);
+MUL R0.w, fragment.color.primary, R0;               // R0.a = fragment.color.primary.a * R0.a;
+MOV result.color.w, R0;                             // result.color.a = R0.a;
+MUL R0.xyz, fragment.color.primary, R0;             // R0.rgb = fragment.color.primary.rgb * R0.rgb;
+SLT R0.w, R0, c[2];                                 // R0.a = R0.a < c[2].w ? 1.0 : 0.0;
+KIL -R0.w;                                          // if (-R0.a < 0.0) { discard; }
+MUL result.color.xyz, R0, c[0].x;                   // result.color.rgb = R0.rgb * 2.0;
 
 END
 ```
