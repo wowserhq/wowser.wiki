@@ -117,6 +117,29 @@ program.local[1]      // ???
 program.local[2]      // ???
 ```
 
+## MapObjDiffuse
+
+### Permutation 0
+
+```arbfp1
+!!ARBfp1.0
+
+OPTION ARB_fog_linear;
+
+PARAM c[1] = {
+  { 2 }
+};
+
+TEMP R0;
+
+TEX R0, fragment.texcoord[0], texture[0], 2D;
+MUL R0, fragment.color.primary, R0;
+MOV result.color.w, R0;
+MUL result.color.xyz, R0, c[0].x;
+
+END
+```
+
 ## MapObjOpaque
 
 ### Permutation 0
