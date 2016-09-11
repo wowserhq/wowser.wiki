@@ -29,6 +29,8 @@ program.local[12]      # lightDir.xyz
 ```arbvp1
 !!ARBvp1.0
 
+OPTION NV_vertex_program3;
+
 PARAM c[34] = {
   { 1, 0 },
   program.local[1..33]
@@ -36,24 +38,24 @@ PARAM c[34] = {
 
 TEMP R0;
 TEMP R1;
+TEMP RC, HC;
 
-DP4 R1.x, vertex.attrib[0], c[33];
-MOV R0.z, R1.x;
-DP4 R0.x, vertex.attrib[0], c[31];
-DP4 R0.y, vertex.attrib[0], c[32];
-MOV R0.w, c[0].x;
-DP4 result.position.w, R0, c[5];
-DP4 result.position.z, R0, c[4];
-DP4 result.position.y, R0, c[3];
-MAD R1.x, R1, c[30], c[30].y;
-DP4 result.position.x, R0, c[2];
-MAX R0.x, R1, c[0].y;
-POW R0.x, R0.x, c[30].z;
-MIN R0.x, R0, c[0];
-MOV result.color, vertex.attrib[4];
-MOV result.texcoord[0].zw, c[0].xyyx;
-MOV result.texcoord[0].xy, vertex.attrib[6];
-MAX result.fogcoord.x, R0, c[0].y;
+BB1:
+DP4     R1.x, vertex.attrib[0], c[33];
+DP4     R0.x, vertex.attrib[0], c[31];
+DP4     R0.y, vertex.attrib[0], c[32];
+MOV     R0.w, c[0].x;
+MOV     R0.z, R1.x;
+DP4     result.position.w, R0, c[5];
+DP4     result.position.z, R0, c[4];
+DP4     result.position.y, R0, c[3];
+DP4     result.position.x, R0, c[2];
+MAD     R0.x, R1, c[30], c[30].y;
+MAX     R0.x, R0, c[0].y;
+MOV     result.color, vertex.attrib[4];
+MOV     result.texcoord[0].zw, c[0].xyyx;
+MOV     result.texcoord[0].xy, vertex.attrib[6];
+POW_SAT result.fogcoord.x, R0.x, c[30].z;
 
 END
 ```
