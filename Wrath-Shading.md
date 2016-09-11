@@ -140,6 +140,31 @@ MUL result.color.xyz, R0, c[0].x;                    // result.color.rgb = R0.rg
 END
 ```
 
+### Permutation ?
+
+```arbfp1
+!!ARBfp1.0
+
+OPTION ARB_fog_linear;
+
+PARAM c[3] = {
+  { 2 },
+  program.local[1..2]
+};
+
+TEMP R0;
+
+TEX R0, fragment.texcoord[0], texture[0], 2D;
+MUL R0.w, fragment.color.primary, R0;
+MOV result.color.w, R0;
+MUL R0.xyz, fragment.color.primary, R0;
+SLT R0.w, R0, c[2];
+MUL result.color.xyz, R0, c[0].x;
+KIL -R0.w;
+
+END
+```
+
 ## MapObjOpaque
 
 ### Permutation 0
