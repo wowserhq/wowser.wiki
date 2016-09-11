@@ -1,15 +1,19 @@
 # Vertex Shaders
 
-## MapObjDiffuse_T1
+## MapObj*
 
 ### Vertex Attributes
 
 ```
 vertex.attrib[0]       # position
 vertex.attrib[3]       # normal
-vertex.attrib[4]       # color0 (afaict, vertex color)
+vertex.attrib[4]       # color0 (afaict, mocv)
+vertex.attrib[5]       # color1 (?)
 vertex.attrib[6]       # texcoord0
+vertex.attrib[7]       # texcoord1
 ```
+
+## MapObjDiffuse_T1
 
 ### Permutation 0
 
