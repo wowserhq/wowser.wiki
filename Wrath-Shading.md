@@ -154,12 +154,12 @@ PARAM c[3] = {
 
 TEMP R0;
 
-TEX R0.xyz, fragment.texcoord[0], texture[0], 2D;
-SLT R0.w, fragment.color.primary, c[2];
-MUL R0.xyz, fragment.color.primary, R0;
-KIL -R0.w;
-MUL result.color.xyz, R0, c[0].x;
-MOV result.color.w, fragment.color.primary;
+TEX R0.xyz, fragment.texcoord[0], texture[0], 2D;   // R0.rgb = sample2D(texture[0], fragment.texcoord[0]);
+SLT R0.w, fragment.color.primary, c[2];             // R0.w = fragment.color.primary.w < c[2].w ? 1.0 : 0.0;
+KIL -R0.w;                                          // if (-R0.w < 0.0) { discard; }
+MUL R0.xyz, fragment.color.primary, R0;             // R0.rgb = fragment.color * R0.rgb;
+MUL result.color.xyz, R0, c[0].x;                   // result.color.rgb = R0.rgb * 2.0;
+MOV result.color.w, fragment.color.primary;         // result.color.a = fragment.color.primary.a;
 
 END
 ```
