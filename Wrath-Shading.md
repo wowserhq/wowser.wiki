@@ -26,7 +26,7 @@ program.local[12]      # lightDir.xyz
 
 ### Permutation 0
 
-```arbfp1
+```arbvp1
 !!ARBvp1.0
 
 PARAM c[34] = {
@@ -54,6 +54,52 @@ MOV result.color, vertex.attrib[4];
 MOV result.texcoord[0].zw, c[0].xyyx;
 MOV result.texcoord[0].xy, vertex.attrib[6];
 MAX result.fogcoord.x, R0, c[0].y;
+
+END
+```
+
+### Permutation 1
+
+```arbvp1
+!!ARBvp1.0
+
+OPTION NV_vertex_program3;
+
+PARAM c[34] = {
+  { 1, 0 },
+  program.local[1..33]
+};
+
+TEMP R0;
+TEMP R1;
+TEMP RC, HC;
+
+BB1:
+DP3   R0.x, vertex.attrib[3], c[31];
+DP3   R0.z, vertex.attrib[3], c[33];
+DP3   R0.y, vertex.attrib[3], c[32];
+DP3   R0.w, R0, R0;
+RSQ   R0.w, R0.w;
+MUL   R1.xyz, R0.w, R0;
+DP4   R1.w, vertex.attrib[0], c[33];
+DP3_SAT R1.x, R1, -c[12];
+MUL   R1.xyz, R1.x, c[11];
+ADD_SAT R1.xyz, c[10], R1;
+DP4   R0.x, vertex.attrib[0], c[31];
+DP4   R0.y, vertex.attrib[0], c[32];
+MOV   R0.w, c[0].x;
+MOV   R0.z, R1.w;
+DP4   result.position.w, R0, c[5];
+DP4   result.position.z, R0, c[4];
+DP4   result.position.y, R0, c[3];
+DP4   result.position.x, R0, c[2];
+MAD   R0.x, R1.w, c[30], c[30].y;
+MAX   R0.x, R0, c[0].y;
+MAD_SAT result.color.xyz, vertex.attrib[4], R1, c[29];
+MOV   result.texcoord[0].zw, c[0].xyyx;
+MOV   result.texcoord[0].xy, vertex.attrib[6];
+MOV_SAT result.color.w, vertex.attrib[4];
+POW_SAT result.fogcoord.x, R0.x, c[30].z;
 
 END
 ```
