@@ -140,7 +140,7 @@ MUL result.color.xyz, R0, c[0].x;                   // result.color.rgb = R0.rgb
 END
 ```
 
-### Permutation ?
+### Permutation Unk
 
 ```arbfp1
 !!ARBfp1.0
@@ -188,7 +188,7 @@ MOV result.color.w, fragment.color.primary;
 END
 ```
 
-### Permutation ?
+### Permutation Unk
 
 ```arbfp1
 !!ARBfp1.0
