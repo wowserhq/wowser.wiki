@@ -16,10 +16,10 @@ vertex.attrib[7]        // texcoord1
 ### Program Locals
 
 ```
-program.local[2]        // ???
 program.local[10]       // ambient.rgb
 program.local[11]       // diffuse.rgb
 program.local[12]       // lightDir.xyz
+program.local[29]       // ???
 ```
 
 ## MapObjDiffuse_T1
