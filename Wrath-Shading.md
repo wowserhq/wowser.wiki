@@ -6,7 +6,8 @@
 
 ```
 vertex.attrib[0]       # position
-vertex.attrib[4]       # vertex color (ie mocv)
+vertex.attrib[3]       # normal
+vertex.attrib[4]       # color0 (afaict, vertex color)
 ```
 
 ### Permutation 0
