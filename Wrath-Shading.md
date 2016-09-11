@@ -13,6 +13,14 @@ vertex.attrib[6]       # texcoord0
 vertex.attrib[7]       # texcoord1
 ```
 
+### Program Locals
+
+```
+program.local[10]      # ambient.rgb
+program.local[11]      # diffuse.rgb
+program.local[12]      # lightDir.xyz
+```
+
 ## MapObjDiffuse_T1
 
 ### Permutation 0
