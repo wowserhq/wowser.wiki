@@ -2,6 +2,13 @@
 
 ## MapObjDiffuse_T1
 
+### Vertex Attributes
+
+```
+vertex.attrib[0]       # position
+vertex.attrib[4]       # vertex color (ie mocv)
+```
+
 ### Permutation 0
 
 ```arbfp1
