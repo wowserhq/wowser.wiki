@@ -5,21 +5,21 @@
 ### Vertex Attributes
 
 ```
-vertex.attrib[0]       # position
-vertex.attrib[3]       # normal
-vertex.attrib[4]       # color0 (afaict, mocv)
-vertex.attrib[5]       # color1 (?)
-vertex.attrib[6]       # texcoord0
-vertex.attrib[7]       # texcoord1
+vertex.attrib[0]        // position
+vertex.attrib[3]        // normal
+vertex.attrib[4]        // color0 (afaict, mocv)
+vertex.attrib[5]        // color1 (?)
+vertex.attrib[6]        // texcoord0
+vertex.attrib[7]        // texcoord1
 ```
 
 ### Program Locals
 
 ```
-program.local[2]       # ???
-program.local[10]      # ambient.rgb
-program.local[11]      # diffuse.rgb
-program.local[12]      # lightDir.xyz
+program.local[2]        // ???
+program.local[10]       // ambient.rgb
+program.local[11]       // diffuse.rgb
+program.local[12]       // lightDir.xyz
 ```
 
 ## MapObjDiffuse_T1
