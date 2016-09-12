@@ -77,31 +77,50 @@ TEMP R1;
 TEMP RC, HC;
 
 BB1:
-DP3     R0.x, vertex.attrib[3], c[31];
-DP3     R0.z, vertex.attrib[3], c[33];
-DP3     R0.y, vertex.attrib[3], c[32];
-DP3     R0.w, R0, R0;
-RSQ     R0.w, R0.w;
-MUL     R1.xyz, R0.w, R0;
-DP4     R1.w, vertex.attrib[0], c[33];
-DP3_SAT R1.x, R1, -c[12];
-MUL     R1.xyz, R1.x, c[11];
-ADD_SAT R1.xyz, c[10], R1;
+
+// Obtain model-view normal
+
+DP3     R0.x, vertex.attrib[3], c[31];                  // R0.x = dot(normal.xyz, c[31]);
+DP3     R0.y, vertex.attrib[3], c[32];                  // R0.y = dot(normal.xyz, c[32]);
+DP3     R0.z, vertex.attrib[3], c[33];                  // R0.z = dot(normal.xyz, c[33]);
+DP3     R0.w, R0, R0;                                   // R0.w = dot(R0.xyz, R0.xyz);
+RSQ     R0.w, R0.w;                                     // R0.w = inversesqrt(R0.w);
+MUL     R1.xyz, R0.w, R0;                               // R1.xyz = R0.w * R0.xyz;
+
+// Obtain lighting
+// vec4 finalLight = vec4(saturate((vertexColor.rgb * light.rgb) + c[29].rgb), saturate(vertexColor.a));
+
+DP3_SAT R1.x, R1, -c[12];                               // R1.x = saturate(dot(normal.xyz * -lightDir.xyz));
+MUL     R1.xyz, R1.x, c[11];                            // R1.rgb = R1.x * diffuse.rgb;
+ADD_SAT R1.xyz, c[10], R1;                              // R1.rgb = saturate(R1.rgb + ambient.rgb);
+MAD_SAT result.color.xyz, vertex.attrib[4], R1, c[29];  // result.color.rgb = saturate((vertexColor.rgb * R1.rgb) + c[29].rgb);
+MOV_SAT result.color.w, vertex.attrib[4];               // result.color.a = vertexColor.a;
+
+// Obtain model-view position
+// vec4 mvPosition = vec4(vertex.attrib[0] * modelViewMatrix, 1.0);
+
 DP4     R0.x, vertex.attrib[0], c[31];
 DP4     R0.y, vertex.attrib[0], c[32];
-MOV     R0.w, c[0].x;
+DP4     R1.w, vertex.attrib[0], c[33];
 MOV     R0.z, R1.w;
-DP4     result.position.w, R0, c[5];
-DP4     result.position.z, R0, c[4];
-DP4     result.position.y, R0, c[3];
+MOV     R0.w, c[0].x;                                   // R0.w = 1.0;
+
+// Obtain projected position
+// result.position.xyzw = projectionMatrix * mvPosition;
+
 DP4     result.position.x, R0, c[2];
-MAD     R0.x, R1.w, c[30], c[30].y;
-MAX     R0.x, R0, c[0].y;
-MAD_SAT result.color.xyz, vertex.attrib[4], R1, c[29];
-MOV     result.texcoord[0].zw, c[0].xyyx;
-MOV     result.texcoord[0].xy, vertex.attrib[6];
-MOV_SAT result.color.w, vertex.attrib[4];
-POW_SAT result.fogcoord.x, R0.x, c[30].z;
+DP4     result.position.y, R0, c[3];
+DP4     result.position.z, R0, c[4];
+DP4     result.position.w, R0, c[5];
+
+// Obtain texture coordinate (t1)
+MOV     result.texcoord[0].zw, c[0].xyyx;               // result.texcoord[0].zw = vec2(0.0, 1.0);
+MOV     result.texcoord[0].xy, vertex.attrib[6];        // result.texcoord[0].xy = texcoords[0].xy;
+
+// Something about fog
+MAD     R0.x, R1.w, c[30], c[30].y;                     // R0.x = R1.w * c[30].w + c[30].y;
+MAX     R0.x, R0, c[0].y;                               // R0.x = max(R0.x, 0.0);
+POW_SAT result.fogcoord.x, R0.x, c[30].z;               // result.fogcoord.x = saturate(pow(R0.x, c[30].z));
 
 END
 ```
