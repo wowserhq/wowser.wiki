@@ -248,3 +248,34 @@ MOV result.color.w, fragment.color.primary;         // result.color.a = fragment
 
 END
 ```
+
+
+# D3D9 WMO Shaders
+
+## Registers
+
+```
+c2 // fog color (rgba)
+```
+
+## Logic
+
+### Permutation ?
+
+```
+ps_3_0
+
+def c0, 2, 0, 0, 0              // vec4(2.0, 0.0, 0.0, 0.0)
+
+dcl_color    v0                 // vertexColor
+dcl_texcoord v1.xy              // coordinates[0]
+dcl_fog      v2.x               // fogFactor
+dcl_2d       s0                 // textures[0]
+
+texld  r0, v1, s0               // vec4 sampled = texture2d(textures[0], coordinates[0]);
+mul    oC0.w, r0.w, v0.w        // result.a = sampled.a * vertexColor.a;
+mul    r0.xyz, r0, v0           // sampled.rgb = sampled.rgb * vertexColor.rgb;
+mov    r1.xyz, c2               // vec4 r1.rgb = fogColor.rgb;
+mad    r0.xyz, r0, c0.x, -r1    // sampled.rgb = (sampled.rgb * 2.0) + -fogColor.rgb;
+mad    oC0.xyz, v2.x, r0, c2    // result.rgb = (fogFactor * sampled.rgb) + fogColor.rgb;
+```
