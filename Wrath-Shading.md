@@ -114,10 +114,12 @@ DP4     result.position.z, R0, c[4];
 DP4     result.position.w, R0, c[5];
 
 // Obtain texture coordinate (t1)
+
 MOV     result.texcoord[0].zw, c[0].xyyx;               // result.texcoord[0].zw = vec2(0.0, 1.0);
 MOV     result.texcoord[0].xy, vertex.attrib[6];        // result.texcoord[0].xy = texcoords[0].xy;
 
 // Something about fog
+
 MAD     R0.x, R1.w, c[30], c[30].y;                     // R0.x = R1.w * c[30].w + c[30].y;
 MAX     R0.x, R0, c[0].y;                               // R0.x = max(R0.x, 0.0);
 POW_SAT result.fogcoord.x, R0.x, c[30].z;               // result.fogcoord.x = saturate(pow(R0.x, c[30].z));
