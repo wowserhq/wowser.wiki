@@ -21,8 +21,8 @@ program.local[3]        // ? projectionMatrix[1]
 program.local[4]        // ? projectionMatrix[2]
 program.local[5]        // ? projectionMatrix[3]
 
-program.local[10]       // ambient.rgb
-program.local[11]       // diffuse.rgb
+program.local[10]       // ? ambient.rgb (weirdly seems to be lacking values)
+program.local[11]       // ? diffuse.rgb (weirdly seems to be lacking values)
 program.local[12]       // lightDir.xyz
 
 program.local[17]       // ???
