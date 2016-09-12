@@ -24,6 +24,9 @@ program.local[5]        // ? projectionMatrix[3]
 program.local[10]       // ambient.rgb
 program.local[11]       // diffuse.rgb
 program.local[12]       // lightDir.xyz
+
+program.local[17]       // ???
+program.local[18]       // ???
 program.local[26]       // ???
 program.local[27]       // ???
 program.local[28]       // ???
