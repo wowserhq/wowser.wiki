@@ -16,10 +16,23 @@ vertex.attrib[7]        // texcoord1
 ### Program Locals
 
 ```
+program.local[2]        // ? projectionMatrix[0]
+program.local[3]        // ? projectionMatrix[1]
+program.local[4]        // ? projectionMatrix[2]
+program.local[5]        // ? projectionMatrix[3]
+
 program.local[10]       // ambient.rgb
 program.local[11]       // diffuse.rgb
 program.local[12]       // lightDir.xyz
+program.local[26]       // ???
+program.local[27]       // ???
+program.local[28]       // ???
 program.local[29]       // ???
+program.local[30]       // ???
+
+program.local[31]       // modelViewMatrix[0]
+program.local[32]       // modelViewMatrix[1]
+program.local[33]       // modelViewMatrix[2]
 ```
 
 ## MapObjDiffuse_T1
