@@ -282,4 +282,4 @@ mad    oC0.xyz, v2.x, r0, c2    // result.rgb = (fogFactor * sampled.rgb) + fogC
 
 # Miscellaneous
 
-* Default exterior vertex color going in to the vertex shader appears to be ```0.5, 0.5, 0.5``` -- this might only be the case for batch 3 vertices, since some Northrend buildings seem to actually use vertex colors on exterior vertices.
+* Default exterior vertex color going in to the vertex shader appears to be ```0.5, 0.5, 0.5```. Because the pixel shader multiplies the modulated color by 2.0, the 0.5 effectively causes no change. Note that the default  might only be the case for batch type C vertices, since some Northrend buildings seem to actually use vertex colors on exterior vertices.
