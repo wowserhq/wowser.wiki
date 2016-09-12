@@ -279,3 +279,7 @@ mov    r1.xyz, c2               // vec4 r1.rgb = fogColor.rgb;
 mad    r0.xyz, r0, c0.x, -r1    // sampled.rgb = (sampled.rgb * 2.0) + -fogColor.rgb;
 mad    oC0.xyz, v2.x, r0, c2    // result.rgb = (fogFactor * sampled.rgb) + fogColor.rgb;
 ```
+
+# Miscellaneous
+
+* Default exterior vertex color going in to the vertex shader appears to be ```0.5, 0.5, 0.5``` -- this might only be the case for batch 3 vertices, since some Northrend buildings seem to actually use vertex colors on exterior vertices.
