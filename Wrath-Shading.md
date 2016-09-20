@@ -28,17 +28,19 @@ In the WotLK client, when using D3D9 mode, fog is computed using two uniforms:
 ```
 fogParams.x = -(1.0 / (fogEnd - fogStart));
 fogParams.y = (1.0 / (fogEnd - fogStart)) * fogEnd;
-fogParams.z = <unknown, often 1.0>;
-fogParams.w = <likely unused>;
+fogParams.z = <unknown; often 1.0; fed to pow() in VS, so maybe for special effects / weather>;
+fogParams.w = <likely unused; often 0.0>;
 ```
 
-The values for `fogEnd` and `fogStart` come from area lights. Area lights are the lighting values and colors found in Light.dbc, LightParams.dbc, LightIntBand.dbc, and LightFloatBand.dbc.
+The values for `fogEnd` and `fogStart` come from area lights. Area lights are the lighting values and colors found in `Light.dbc`, `LightParams.dbc`, `LightIntBand.dbc`, and `LightFloatBand.dbc`.
 
-* `fogEnd` is found directly in LightFloatBand.dbc
-* `fogScalar` is found directly in LightFloatBand.dbc
+* `fogEnd` is found directly in `LightFloatBand.dbc`
+* `fogScalar` is found directly in `LightFloatBand.dbc`
 * `fogStart` is `fogEnd * fogScalar`
 
-Please note that `fogScalar` can be negative, and, indeed, often is negative in the LightFloatBand.dbc entries used by the WotLK client.
+Note that `fogScalar` can be negative. Indeed, it often is negative in the `LightFloatBand.dbc` entries used by the WotLK client. Negative `fogScalar` values seem to increase the rate the fog factor increases toward the end of the fog range.
+
+For details on how the DBC values backing `fogEnd` and `fogScalar` are read, see the area lights section above.
 
 `fogColor` is broken down like so:
 
@@ -49,7 +51,7 @@ fogColor.b;
 fogColor.a;
 ```
 
-The value of `fogColor` is found directly in LightIntBand.dbc.
+The value of `fogColor` is found directly in LightIntBand.dbc. See the area lights section above for more details.
 
 ## Fog Vertex Shading
 
