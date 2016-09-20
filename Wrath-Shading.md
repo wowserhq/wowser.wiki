@@ -10,7 +10,15 @@ When the camera position is in the outer radius of two or more lights, a blendin
 
 When the camera position does not fall within the radius of any light, a default area light entry is used. This is the first light entry in `Light.dbc`. **TODO:** Confirm the use of the default; determine if default light is also used when no inner radius light is within range, but an outer radius light is within range.
 
-Area lights are also comprised of values listed in other DBCs: static values are stored in `LightParams.dbc`, lerped color values are stored in `LightIntBand.dbc`, and lerped floating point values are stored in `LightFloatBand.dbc`. The lerped values are linearly interpolated using a factor based on the time of day in half minutes (2880 half minutes in a day). The static values are copied directly.
+Area light data is stored in other DBCs: static values are stored in `LightParams.dbc`, lerped color values are stored in `LightIntBand.dbc`, and lerped floating point values are stored in `LightFloatBand.dbc`.
+
+## Day Progression
+
+The colors and values for area lights are linearly interpolated using a factor based on the time of day in half minutes. There are 2880 half minutes in a day. Half minute 0 is midnight, as is half minute 2880.
+
+Note that the values in `LightIntBand.dbc` and `LightFloatBand.dbc` often are sparse; that is, the number of 'stops' on the gradient being interpolated might be as few as 2. **TODO:** Are there ever entries with single stops?
+
+Day progression is offset to match server time, rather than following the time of day on the local computer.
 
 # Fog
 
