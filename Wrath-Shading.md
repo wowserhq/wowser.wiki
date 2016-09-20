@@ -1,16 +1,16 @@
 # Area Lights
 
-Exterior lighting in WotLK is driven by something known as 'area lights'. These lights are defined by entries in `Light.dbc`, and are selected by the client based on proximity to the lights' position.
+Exterior lighting in WotLK is driven by something known as 'area lights'. These lights are defined by entries in `Light.dbc`, and are selected by the client based on proximity to the lights' position. Note that later versions of WoW also make use of something called 'zone lights'. WotLK does not make use of zone lights.
 
-Area lights effectively act like spheres, with a center point (the light's position), and two radii: an inner radius, and an outer radius.
+Area lights effectively act like spheres, with a center point (the light's position), and two radii: an inner radius (aka `falloffStart`), and an outer radius (aka `falloffEnd`).
 
 When the camera position is in the inner radius of an area light, that light is the exclusive source for area lighting values. Occasionally, a camera position may be in the inner radius of two lights. **TODO:** Determine what, exactly, the client does in this case. Theory: the client opts to use only the closest area light of the set of area lights that the camera position is within the inner radius of.
 
-When the camera position is in the outer radius of two or more lights, a blending factor is used to lerp the values of all contributing lights. **TODO:** Determine how the blending logic works; determine if more than two lights can be blended together.
+When the camera position is in the outer radius of two or more lights, a blending factor is used to combine the values of all contributing lights. **TODO:** Determine how the blending logic works; determine if more than two lights can be blended together.
 
-Later versions of WoW also make use of something called 'zone lights'. WotLK does not make use of this type of light.
+When the camera position does not fall within the radius of any light, a default area light entry is used. This is the first light entry in `Light.dbc`. **TODO:** Confirm the use of the default; determine if default light is also used when no inner radius light is within range, but an outer radius light is within range.
 
-Area lights are also comprised of values listed in other DBCs. In particular, static values are listed in `LightParams.dbc`, lerped color values are listed in `LightIntBand.dbc`, and lerped floating point values are listed in `LightFloatBand.dbc`. The lerped values are linearly interpolated using a factor based on the time of day in half minutes (2880 half minutes in a day).
+Area lights are also comprised of values listed in other DBCs: static values are stored in `LightParams.dbc`, lerped color values are stored in `LightIntBand.dbc`, and lerped floating point values are stored in `LightFloatBand.dbc`. The lerped values are linearly interpolated using a factor based on the time of day in half minutes (2880 half minutes in a day). The static values are copied directly.
 
 # Fog
 
@@ -34,8 +34,8 @@ fogParams.w = <likely unused; often 0.0>;
 
 The values for `fogEnd` and `fogStart` come from area lights. Area lights are the lighting values and colors found in `Light.dbc`, `LightParams.dbc`, `LightIntBand.dbc`, and `LightFloatBand.dbc`.
 
-* `fogEnd` is found directly in `LightFloatBand.dbc`
-* `fogScalar` is found directly in `LightFloatBand.dbc`
+* `fogEnd` is found in `LightFloatBand.dbc`
+* `fogScalar` is found in `LightFloatBand.dbc`
 * `fogStart` is `fogEnd * fogScalar`
 
 Note that `fogScalar` can be negative. Indeed, it often is negative in the `LightFloatBand.dbc` entries used by the WotLK client. Negative `fogScalar` values seem to increase the rate the fog factor increases toward the end of the fog range.
@@ -51,7 +51,7 @@ fogColor.b;
 fogColor.a;
 ```
 
-The value of `fogColor` is found directly in LightIntBand.dbc. See the area lights section above for more details.
+The value of `fogColor` is found in LightIntBand.dbc. See the area lights section above for more details.
 
 ## Fog Vertex Shading
 
