@@ -1,3 +1,17 @@
+# Area Lights
+
+Exterior lighting in WotLK is driven by something known as 'area lights'. These lights are defined by entries in `Light.dbc`, and are selected by the client based on proximity to the lights' position.
+
+Area lights effectively act like spheres, with a center point (the light's position), and two radii: an inner radius, and an outer radius.
+
+When the camera position is in the inner radius of an area light, that light is the exclusive source for area lighting values. Occasionally, a camera position may be in the inner radius of two lights. **TODO:** Determine what, exactly, the client does in this case. Theory: the client opts to use only the closest area light of the set of area lights that the camera position is within the inner radius of.
+
+When the camera position is in the outer radius of two or more lights, a blending factor is used to lerp the values of all contributing lights. **TODO:** Determine how the blending logic works; determine if more than two lights can be blended together.
+
+Later versions of WoW also make use of something called 'zone lights'. WotLK does not make use of this type of light.
+
+Area lights are also comprised of values listed in other DBCs. In particular, static values are listed in `LightParams.dbc`, lerped color values are listed in `LightIntBand.dbc`, and lerped floating point values are listed in `LightFloatBand.dbc`. The lerped values are linearly interpolated using a factor based on the time of day in half minutes (2880 half minutes in a day).
+
 # Fog
 
 The following information was partially determined by reversing the client, and its accuracy has been checked against the actual WotLK client.
@@ -34,6 +48,8 @@ fogColor.g;
 fogColor.b;
 fogColor.a;
 ```
+
+The value of `fogColor` is found directly in LightIntBand.dbc.
 
 ## Fog Vertex Shading
 
