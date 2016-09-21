@@ -74,7 +74,7 @@ float cameraDistance = length(modelViewMatrix * vec4(position, 1.0));
 float f1 = (cameraDistance * fogParams.x) + fogParams.y;
 float f2 = max(f1, 0.0);
 float f3 = pow(f2, fogParams.z);
-float f4 = min(f3, fogParams.y);
+float f4 = min(f3, 1.0);
 
 float fogFactor = 1.0 - f4;
 ```
