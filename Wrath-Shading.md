@@ -98,6 +98,7 @@ result.rgb = mix(result.rgb, fogColor.rgb, fogFactor);
 * `c12` - a `vec4` containing `sunDir`
 * `c28` - unknown (involved in lighting)
 * `c29` - unknown (involved in lighting)
+* `c30` - a `vec4` containing `fogParams` (see fog section)
 
 ## M2 Uniforms
 
