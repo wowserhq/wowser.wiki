@@ -97,7 +97,7 @@ result.rgb = mix(result.rgb, fogColor.rgb, fogFactor);
 * `c11` - a `vec4` containing `sunAmbient`
 * `c12` - a `vec4` containing `sunDir`
 * `c28` - unknown (involved in lighting)
-* `c29` - unknown (involved in lighting)
+* `c29` - a `vec4` that, at least in some cases, comes out of the vertex color animation tracks in the M2
 * `c30` - a `vec4` containing `fogParams` (see fog section)
 
 ## M2 Pixel Constant Buffer Layout
@@ -113,14 +113,30 @@ result.rgb = mix(result.rgb, fogColor.rgb, fogFactor);
 ## M2 Vertex Shading
 
 ```
-vec3 objectNormal = normalize(modelMatrix * vec4(normal, 0.0)).xyz;
-float lightFactor = saturate(dot(-sunDir, objectNormal));
-vec3 light = saturate((lightFactor * sunDiffuse) + sunAmbient);
+uniform vec3 lightDiffuse;  // c10
+uniform vec3 lightAmbient;  // c11
+uniform vec3 lightDir;      // c12
+
+uniform vec4 vertexColor;   // c29 ?? Is there more in here?
+uniform vec4 fogParams;     // c30
+
+vec4 light;
+
+if (useLighting) {
+  vec3 objectNormal = normalize(modelMatrix * vec4(normal, 0.0)).xyz;
+  float lightFactor = saturate(dot(-lightDir, objectNormal));
+  light.rgb = saturate((lightFactor * lightDiffuse) + lightAmbient);
+} else {
+  light.rgb = vec3(1.0);
+}
 
 // TODO:
-// c28, c29?
-// c28: vertexColor, c29: localDiffuse?
+// c28??
 // light = saturate((light * c28) + c29)
+
+light = saturate((light * c28) + vertexColor);
+
+colors[0] = light;
 ```
 
 ## M2 Pixel Shading
@@ -130,8 +146,11 @@ vec3 light = saturate((lightFactor * sunDiffuse) + sunAmbient);
 // fog.rgb = fog color (see fog section)
 // fogFactor = fog factor (see fog section)
 
-color = texture2D(textures[0], coords[0]);
-color.rgb = color.rgb * colors[0].rgb;
-color.rgb = mix(color.rgb, fog.rgb, fogFactor);
-color.a = colors[0].a;
+vec4 result;
+
+vec4 sampled0 = texture2D(textures[0], coords[0]);
+vec4 color0 = sampled0.rgb * colors[0].rgb;
+
+result.rgb = mix(color0.rgb, fog.rgb, fogFactor);
+result.a = colors[0].a;
 ```
