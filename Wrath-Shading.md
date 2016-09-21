@@ -91,6 +91,14 @@ result.rgb = mix(result.rgb, fogColor.rgb, fogFactor);
 
 # M2 Shading
 
+## M2 Vertex Constant Buffer Layout
+
+* `c10` - a `vec4` containing `sunDiffuse`
+* `c11` - a `vec4` containing `sunAmbient`
+* `c12` - a `vec4` containing `sunDir`
+* `c28` - unknown (involved in lighting)
+* `c29` - unknown (involved in lighting)
+
 ## M2 Uniforms
 
 * `sunDir` - a `vec4` sent to the vertex shader
