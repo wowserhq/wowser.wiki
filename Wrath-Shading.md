@@ -93,6 +93,8 @@ result.rgb = mix(result.rgb, fogColor.rgb, fogFactor);
 
 ## M2 Vertex Constant Buffer Layout
 
+* ` c6` - a `vec4` containing something related to texture UV transforms
+* ` c7` - a `vec4` containing something related to texture UV transforms
 * `c10` - a `vec4` containing `sunDiffuse`
 * `c11` - a `vec4` containing `sunAmbient`
 * `c12` - a `vec4` containing `sunDir`
