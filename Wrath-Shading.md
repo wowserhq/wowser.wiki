@@ -20,7 +20,7 @@ Note that the values in `LightIntBand.dbc` and `LightFloatBand.dbc` often are sp
 
 Day progression is offset to match server time, rather than following the time of day on the local computer.
 
-# Fog
+# Fog Shading
 
 The following information was partially determined by reversing the client, and its accuracy has been checked against the actual WotLK client.
 
@@ -87,4 +87,38 @@ The fog pixel shading logic looks like this:
 
 ```
 result.rgb = mix(result.rgb, fogColor.rgb, fogFactor);
+```
+
+# M2 Shading
+
+## M2 Uniforms
+
+* `sunDir` - a `vec4` sent to the vertex shader
+* `sunAmbient` - a `vec4` sent to the vertex shader
+* `sunDiffuse` - a `vec4` sent to the vertex shader
+
+## M2 Vertex Shading
+
+```
+vec3 objectNormal = normalize(modelMatrix * vec4(normal, 0.0)).xyz;
+float lightFactor = saturate(dot(-sunDir, objectNormal));
+vec3 light = saturate((lightFactor * sunDiffuse) + sunAmbient);
+
+// TODO:
+// c28, c29?
+// c28: vertexColor, c29: localDiffuse?
+// light = saturate((light * c28) + c29)
+```
+
+## M2 Pixel Shading
+
+```
+// colors[0] = output of vertex shader (see above)
+// fog.rgb = fog color (see fog section)
+// fogFactor = fog factor (see fog section)
+
+color = texture2D(textures[0], coords[0]);
+color.rgb = color.rgb * colors[0].rgb;
+color.rgb = mix(color.rgb, fog.rgb, fogFactor);
+color.a = colors[0].a;
 ```
