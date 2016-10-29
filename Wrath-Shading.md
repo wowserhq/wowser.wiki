@@ -95,11 +95,11 @@ result.rgb = mix(result.rgb, fogColor.rgb, fogFactor);
 
 * ` c6` - a `vec4` containing something related to texture UV transforms
 * ` c7` - a `vec4` containing something related to texture UV transforms
-* `c10` - a `vec4` containing `sunDiffuse`
-* `c11` - a `vec4` containing `sunAmbient`
-* `c12` - a `vec4` containing `sunDir`
+* `c10` - a `vec4` containing `sunDiffuse` (can be overridden, for ex: `MODD.color`)
+* `c11` - a `vec4` containing `sunAmbient` (can be overridden, for ex: `MODD.color` or `MOHD.color`)
+* `c12` - a `vec4` containing `sunDir` (can be overridden, for ex: `s_interiorSunDir`)
 * `c28` - unknown (involved in lighting)
-* `c29` - a `vec4` that, at least in some cases, comes out of the vertex color animation tracks in the M2
+* `c29` - a `vec4` that, at least in some cases, comes out of the color animation tracks in the M2
 * `c30` - a `vec4` containing `fogParams` (see fog section)
 
 ## M2 Pixel Constant Buffer Layout
@@ -136,7 +136,7 @@ if (useLighting) {
 // c28??
 // light = saturate((light * c28) + c29)
 
-light = saturate((light * c28) + vertexColor);
+light = saturate((light * c28) + `M2.animatedColor`);
 
 colors[0] = light;
 ```
