@@ -119,7 +119,7 @@ uniform vec3 lightDiffuse;  // c10
 uniform vec3 lightAmbient;  // c11
 uniform vec3 lightDir;      // c12
 
-uniform vec4 vertexColor;   // c29 ?? Is there more in here?
+uniform vec4 animatedColor; // c29 ?? Is there more in here?
 uniform vec4 fogParams;     // c30
 
 vec4 light;
@@ -136,7 +136,7 @@ if (useLighting) {
 // c28??
 // light = saturate((light * c28) + c29)
 
-light = saturate((light * c28) + `M2.animatedColor`);
+light = saturate((light * c28) + animatedColor);
 
 colors[0] = light;
 ```
