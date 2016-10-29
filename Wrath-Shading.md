@@ -95,9 +95,9 @@ result.rgb = mix(result.rgb, fogColor.rgb, fogFactor);
 
 * ` c6` - a `vec4` containing something related to texture UV transforms
 * ` c7` - a `vec4` containing something related to texture UV transforms
-* `c10` - a `vec4` containing `sunDiffuse` (can be overridden, for ex: `MODD.color`)
-* `c11` - a `vec4` containing `sunAmbient` (can be overridden, for ex: `MODD.color` or `MOHD.color`)
-* `c12` - a `vec4` containing `sunDir` (can be overridden, for ex: `s_interiorSunDir`)
+* `c10` - a `vec4` containing `sunDiffuse`
+* `c11` - a `vec4` containing `sunAmbient`
+* `c12` - a `vec4` containing `sunDir`
 * `c28` - unknown (involved in lighting)
 * `c29` - a `vec4` that, at least in some cases, comes out of the color animation tracks in the M2
 * `c30` - a `vec4` containing `fogParams` (see fog section)
@@ -108,9 +108,9 @@ result.rgb = mix(result.rgb, fogColor.rgb, fogFactor);
 
 ## M2 Uniforms
 
-* `sunDir` - a `vec4` sent to the vertex shader
-* `sunAmbient` - a `vec4` sent to the vertex shader
-* `sunDiffuse` - a `vec4` sent to the vertex shader
+* `sunDir` - a `vec4` sent to the vertex shader; can be overridden, for ex: `s_interiorSunDir`
+* `sunAmbient` - a `vec4` sent to the vertex shader; can be overridden, for ex: `MODD.color` or `MOHD.color`
+* `sunDiffuse` - a `vec4` sent to the vertex shader; can be overridden, for ex: `MODD.color`
 
 ## M2 Vertex Shading
 
