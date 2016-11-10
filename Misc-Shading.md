@@ -4,7 +4,7 @@ Batch A batches are rendered in 2 passes. Batch B and C batches are rendered in 
 
 ## Lighting Modes
 
-| Pass | Batch Type | Lighting Mode 0         | Lighting Mode 1          | Lighting Mode 2 | Lighting Mode 3
+| Pass | Batch Type | Mode 0                  | Mode 1                   | Mode 2          | Mode 3
 | ---- | ---------- | ----------------------- | ------------------------ | --------------- | ---------------
 | 1    | A          | -                       | -                        | -               | -
 | 1    | B & C      | -                       | -                        | -               | -
