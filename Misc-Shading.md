@@ -1,6 +1,8 @@
-## Lighting Modes
+# WMO Shading
 
 Batch A batches are rendered in 2 passes. Batch B and C batches are rendered in 3 passes.
+
+## Lighting Modes
 
 | Pass | Batch Type | Lighting Mode 0         | Lighting Mode 1          | Lighting Mode 2 | Lighting Mode 3
 | ---- | ---------- | ----------------------- | ------------------------ | --------------- | ---------------
