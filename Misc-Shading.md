@@ -1,14 +1,52 @@
 # WMO Shading
 
-Batch A batches are rendered in 2 passes. Batch B and C batches are rendered in 3 passes.
+Batch A batches are rendered in 2 passes. Batch B and C batches are rendered in 3 passes. If shaders aren't used, 
 
-## Lighting Modes
+## Rendering Logic
 
-| Pass | Batch      | Mode 0                  | Mode 1                   | Mode 2          | Mode 3
-| ---- | ---------- | ----------------------- | ------------------------ | --------------- | ---------------
-| 1    | A          | -                       | -                        | -               | -
-| 1    | B & C      | -                       | -                        | -               | -
-| 2    | A          | `smoMat.flags & 0x01`   | `!(smoMat.flags & 0x01)` | N/A             | N/A
-| 2    | B & C      | `smoMat.flags & 0x01`   | `!(smoMat.flags & 0x20)` | N/A             | `smoMat.flags & 0x20`
-| 3    | A          | N/A                     | N/A                      | N/A             | N/A
-| 3    | B & C      | N/A                     | N/A                      | Always          | N/A
+### Pass 1
+
+#### Batch Type A
+
+#### Batch Type B & C
+
+### Pass 2
+
+#### Batch Type A
+
+| Lighting Mode | Group Flags      | Material Flags
+| ------------- | ---------------- | --------------
+| 0             | `0x08 || 0x40`   | `0x01`
+| 1             | `0x08 || 0x40`   | `!0x01`
+| 2             | `!0x08 && !0x40` | `!0x20`
+| 3             | `!0x08 && !0x40` | `0x20`
+
+#### Batch Type B & C
+
+| Lighting Mode | Group Flags      | Material Flags
+| ------------- | ---------------- | --------------
+| 0             | Any              | `0x01`
+| 1             | Any              | `!0x01 && !0x20`
+| 2*            | _Not Used_       | _Not Used_
+| 3             | Any              | `!0x01 && 0x20`
+
+`*` Lighting mode 2 is not used for batch types B & C in pass 2.
+
+### Pass 3
+
+#### Batch Type A
+
+Rendered with 2 passes only.
+
+#### Batch Type B & C
+
+| Lighting Mode | Group Flags      | Material Flags
+| ------------- | ---------------- | --------------
+| 0*            | _Not Used_       | _Not Used_
+| 1*            | _Not Used_       | _Not Used_
+| 2**           | Any              | Any
+| 3*            | _Not Used_       | _Not Used_
+
+`*` Lighting modes 0, 1, and 3 are not used for batch types B & C in pass 3.
+
+`**` Lighting mode 2 is always used for batch types B & C in pass 3.
