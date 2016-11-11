@@ -1,6 +1,12 @@
 # WMO Shading
 
-Batch A batches are rendered in 2 passes. Batch B and C batches are rendered in 3 passes. If shaders aren't used, 
+In Mists of Panderia:
+
+Batch A batches are rendered in 2 passes. Batch B and C batches are rendered in 3 passes. If shaders aren't used, batch B and C batches are rendered in 4 passes.
+
+In Cataclysm:
+
+Batch A batches are rendered in 2 passes. Batch B and C batches are rendered in ? passes.
 
 ## Rendering Logic
 
