@@ -18,8 +18,8 @@ Batch A batches are rendered in 2 passes. Batch B and C batches are rendered in 
 | ------------- | ---------------- | --------------
 | 0             | `0x08 || 0x40`   | `0x01`
 | 1             | `0x08 || 0x40`   | `!0x01`
-| 2             | `!0x08 && !0x40` | `!0x20`
-| 3             | `!0x08 && !0x40` | `0x20`
+| 2             | `!0x08 && !0x40` | `!0x01 && !0x20`
+| 3             | `!0x08 && !0x40` | `!0x01 && 0x20`
 
 #### Batch Type B & C
 
