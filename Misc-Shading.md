@@ -50,3 +50,31 @@ Rendered with 2 passes only.
 `*` Lighting modes 0, 1, and 3 are not used for batch types B & C in pass 3.
 
 `**` Lighting mode 2 is always used for batch types B & C in pass 3.
+
+# Junk Drawer
+
+## Blending
+
+### Batch Type A Pass 1
+
+Seems to not put down vertex colors.
+
+* ALPHATESTENABLE: False
+* ALPHABLENDABLE: True
+* SEPARATEALPHABLENDENABLE: False
+* ALPHAFUNC: D3DCMP_GREATEREQUAL
+* BLENDOP: D3DBLENDOP_ADD
+* SRCBLEND: D3DBLEND_SRCALPHA
+* DESTBLEND: D3DBLEND_ZERO
+
+### Batch Type A Pass 2
+
+Seems to put down vertex colors.
+
+* ALPHATESTENABLE: False
+* ALPHABLENDABLE: True
+* SEPARATEALPHABLENDENABLE: False
+* ALPHAFUNC: D3DCMP_GREATEREQUAL
+* BLENDOP: D3DBLENDOP_ADD
+* SRCBLEND: D3DBLEND_INVSRCALPHA
+* DESTBLEND: D3DBLEND_ONE
