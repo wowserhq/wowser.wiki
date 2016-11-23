@@ -45,7 +45,7 @@ Typically, fog modes are selected based on the blending mode (see below). In the
 | `5`      | ? related to submerged camera
 | `6`      | ? related to liquid plane
 
-## Mapping Blending Mode to Fog Mode
+### Mapping Blending Mode to Fog Mode
 
 Because blending modes change how color is applied, fog color needs to be taken into account for more interesting blending modes. The client does this with the `s_fogModeList` table.
 
