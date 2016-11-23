@@ -47,7 +47,9 @@ Typically, fog modes are selected based on the blending mode (see below). In the
 
 ### Mapping Blending Mode to Fog Mode
 
-Because blending modes change how color is applied, fog color needs to be taken into account for more interesting blending modes. The client does this with the `s_fogModeList` table.
+Because blending modes change how color is applied, fog color needs to be taken into account for more interesting blending modes.
+
+The client maps blending modes to fog modes with the `s_fogModeList` table.
 
 | On-Disk Blending Mode Value | State | State Name       | Fog Mode
 |-----------------------------|-------|------------------|----------
@@ -73,6 +75,8 @@ Typically, lighting modes are selected based on the blending mode (see below).
 ### Mapping Blending Mode to Lighting Mode
 
 The client appears to forcibly disable directional lighting logic in the shader for `Blend_Mod` and `Blend_Mod2x`, but keeps directional lighting enabled for all other blending modes.
+
+The client maps blending modes to lighting modes using the `s_shadedList` table.
 
 | On-Disk Blending Mode Value | State | State Name       | Lighting Mode
 |-----------------------------|-------|------------------|---------------
