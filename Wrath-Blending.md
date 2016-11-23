@@ -52,7 +52,7 @@ Because blending modes change how color is applied, fog color needs to be taken 
 | On-Disk Blending Mode Value | State | State Name    | Fog Mode
 |-----------------------------|-------|---------------|----------
 | `4`                         | `3`   | `Blend_Add`   | `2`
-| `5`                         | `4`   | `Blend_Mod`   | `3`*
+| `5`                         | `4`   | `Blend_Mod`   | `3`
 | `6`                         | `5`   | `Blend_Mod2x` | `4`*
 
 `*` indicates theory, not tested
