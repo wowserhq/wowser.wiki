@@ -15,12 +15,15 @@ When blending is enabled, Wrath of the Lich King always uses `FUNC_ADD` for the 
 
 ## M2 Blending Modes
 
-`M2Material` defines a `blendingMode`, but the `blendingMode` isn't a direct lookup in the blending states table. For M2s without header flag `0x08` set, the `M2Material` `blendingMode` is looked up in a default mapping table:
+`M2Material` defines a `blendingMode`, but the `blendingMode` isn't a direct lookup in the blending states table. 
+
+For M2s without header flag `0x08` set, the `M2Material` `blendingMode` is looked up in a default mapping table:
 
 ### Default Mapping Table
 
 | Value | State | Name             | Example
 |-------|-------|------------------|-----------------------------------------------------------------------
-| 1     | 1     | `Blend_AlphaKey` |
+| 0     | 0     | `Blend_Opaque`   | `WORLD\EXPANSION01\DOODADS\GENERIC\DRAENEI\LAMPPOSTS\DR_LAMPPOST_01.m2`
+| 1     | 1     | `Blend_AlphaKey` | `World\GENERIC\NIGHTELF\PASSIVE DOODADS\LAMPS\KalidarStreetLamp02.m2`
 | 4     | 3     | `Blend_Add`      | `World\GENERIC\NIGHTELF\PASSIVE DOODADS\LAMPS\KalidarStreetLamp02.m2`
 | 6     | 5     | `Blend_Mod2x`    | `World\GENERIC\GNOME\PASSIVE DOODADS\GNOMEMACHINE\GnomeSubwayGlass.m2`
