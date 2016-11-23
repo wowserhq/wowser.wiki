@@ -49,10 +49,14 @@ Typically, fog modes are selected based on the blending mode (see below). In the
 
 Because blending modes change how color is applied, fog color needs to be taken into account for more interesting blending modes. The client does this with the `s_fogModeList` table.
 
-| On-Disk Blending Mode Value | State | State Name    | Fog Mode
-|-----------------------------|-------|---------------|----------
-| `4`                         | `3`   | `Blend_Add`   | `2`
-| `5`                         | `4`   | `Blend_Mod`   | `3`
-| `6`                         | `5`   | `Blend_Mod2x` | `4`
+| On-Disk Blending Mode Value | State | State Name       | Fog Mode
+|-----------------------------|-------|------------------|----------
+| `0`                         | `0`   | `Blend_Opaque`   | `1` *
+| `1`                         | `1`   | `Blend_AlphaKey` | `1` *
+| `2`                         | `2`   | `Blend_Alpha`    | `1` *
+| `3`                         | ?     | ?                | ? (2?) *
+| `4`                         | `3`   | `Blend_Add`      | `2`
+| `5`                         | `4`   | `Blend_Mod`      | `3`
+| `6`                         | `5`   | `Blend_Mod2x`    | `4`
 
 `*` indicates theory, not tested
