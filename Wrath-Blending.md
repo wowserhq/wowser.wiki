@@ -22,4 +22,5 @@ When blending is enabled, Wrath of the Lich King always uses `FUNC_ADD` for the 
 | Value | State | Name             | Example
 |-------|-------|------------------|-----------------------------------------------------------------------
 | 1     | 1     | `Blend_AlphaKey` |
+| 4     | 3     | `Blend_Add`      | `World\GENERIC\NIGHTELF\PASSIVE DOODADS\LAMPS\KalidarStreetLamp02.m2`
 | 6     | 5     | `Blend_Mod2x`    | `World\GENERIC\GNOME\PASSIVE DOODADS\GNOMEMACHINE\GnomeSubwayGlass.m2`
