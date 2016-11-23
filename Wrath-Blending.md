@@ -71,8 +71,8 @@ Typically, lighting modes are selected based on the blending mode (see below).
 
 | Lighting Mode | Action
 |---------------|---------------------------------------
-| `0`           | Disables lighting logic in the shader
-| `1`           | Enables lighting logic in the shader
+| `0`           | Disable lighting logic in the shader
+| `1`           | Enable lighting logic in the shader
 
 ### Selecting M2 Lighting Mode
 
