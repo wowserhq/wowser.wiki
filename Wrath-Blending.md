@@ -12,3 +12,13 @@ When blending is enabled, Wrath of the Lich King always uses `FUNC_ADD` for the 
 | `5`   | `Blend_Mod2x`          | `DST_COLOR`            | `SRC_COLOR`              | 2x modulative blending func |
 | `6`   | `Blend_ModAdd`         | `DST_COLOR`            | `ONE`                    | Modulative + additive       |
 | `7`   | `Blend_InvSrcAlphaAdd` | `ONE_MINUS_SRC_ALPHA`  | `ONE`                    |
+
+## M2 Blending Modes
+
+`M2Material` defines a `blendingMode`, but the `blendingMode` isn't a direct lookup in the blending states table. For M2s without header flag `0x08` set, the `M2Material` `blendingMode` is looked up in a default mapping table:
+
+### Default Mapping Table
+
+| Value | State | Name          | Example
+|-------|-------|---------------|-----------------------------------------------------------------------
+| 6     | 5     | `Blend_Mod2x` | `World\GENERIC\GNOME\PASSIVE DOODADS\GNOMEMACHINE\GnomeSubwayGlass.m2`
