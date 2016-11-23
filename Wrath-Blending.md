@@ -33,12 +33,26 @@ For M2s without header flag `0x08` set, the `M2Material` `blendingMode` is looke
 
 ## M2 Fog Modes
 
+Typically, fog modes are selected based on the blending mode (see below). In the case where the M2 header flag `0x02` is set, fog mode `0` is always selected.
+
+| Fog Mode | Action
+|----------|---------------------------------
+| `0`      | Disable fog completely
+| `1`      | ?
+| `2`      | Override fog color to `0x000000` (black)
+| `3`      | Override fog color to `0xFFFFFF` (white)
+| `4`      | Override fog color to `0x808080` (half white)
+| `5`      | ? related to submerged camera
+| `6`      | ? related to liquid plane
+
+## Mapping Blending Mode to Fog Mode
+
 Because blending modes change how color is applied, fog color needs to be taken into account for more interesting blending modes. The client does this with the `s_fogModeList` table.
 
-| On-Disk Blending Mode Value | State | State Name    | Fog Mode | Action
-|-----------------------------|-------|---------------|----------|---------------------------------
-| `4`                         | `3`   | `Blend_Add`   | `2`      | Override fog color to `0x000000` (black)
-| `5`                         | `4`   | `Blend_Mod`   | `3`*     | Override fog color to `0xFFFFFF` (white)
-| `6`                         | `5`   | `Blend_Mod2x` | `4`*     | Override fog color to `0x808080` (half white)
+| On-Disk Blending Mode Value | State | State Name    | Fog Mode
+|-----------------------------|-------|---------------|----------
+| `4`                         | `3`   | `Blend_Add`   | `2`
+| `5`                         | `4`   | `Blend_Mod`   | `3`*
+| `6`                         | `5`   | `Blend_Mod2x` | `4`*
 
 `*` indicates theory, not tested
