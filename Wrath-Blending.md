@@ -21,7 +21,7 @@ For M2s without header flag `0x08` set, the `M2Material` `blendingMode` is looke
 
 ### Default Mapping Table
 
-| Value | State | Name             | Example
+| Value | State | State Name       | Example
 |-------|-------|------------------|-----------------------------------------------------------------------
 | `0`   | `0`   | `Blend_Opaque`   | `WORLD\EXPANSION01\DOODADS\GENERIC\DRAENEI\LAMPPOSTS\DR_LAMPPOST_01.m2`
 | `1`   | `1`   | `Blend_AlphaKey` | `World\GENERIC\NIGHTELF\PASSIVE DOODADS\LAMPS\KalidarStreetLamp02.m2`
@@ -30,3 +30,11 @@ For M2s without header flag `0x08` set, the `M2Material` `blendingMode` is looke
 | `4`   | `3`   | `Blend_Add`      | `World\GENERIC\NIGHTELF\PASSIVE DOODADS\LAMPS\KalidarStreetLamp02.m2`
 | `5`   | `4`   | `Blend_Mod`      | `WORLD\EXPANSION01\DOODADS\THEEXODAR\PASSIVEDOODADS\LIGHT_SCONCES\EXODAR_SCONCE_MAGENTA.M2`
 | `6`   | `5`   | `Blend_Mod2x`    | `World\GENERIC\GNOME\PASSIVE DOODADS\GNOMEMACHINE\GnomeSubwayGlass.m2`
+
+## M2 Fog Modes
+
+Because blending modes change how color is applied, fog color needs to be taken into account for more interesting blending modes. The client does this with the `s_fogModeList` table.
+
+| On-Disk Blending Mode Value | State | State Name  | Fog Mode | Action
+|-----------------------------|-------|-------------|----------|---------------------------------
+| `4`                         | `3`   | `Blend_Add` | 2        | Override fog color to `0x000000`
