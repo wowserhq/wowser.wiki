@@ -27,4 +27,5 @@ For M2s without header flag `0x08` set, the `M2Material` `blendingMode` is looke
 | `1`   | `1`   | `Blend_AlphaKey` | `World\GENERIC\NIGHTELF\PASSIVE DOODADS\LAMPS\KalidarStreetLamp02.m2`
 | `2`   | `2`   | `Blend_Alpha`    | `WORLD\EXPANSION01\DOODADS\GENERIC\DRAENEI\LAMPPOSTS\DR_LAMPPOST_01.m2`
 | `4`   | `3`   | `Blend_Add`      | `World\GENERIC\NIGHTELF\PASSIVE DOODADS\LAMPS\KalidarStreetLamp02.m2`
+| `5`   | `4`   | `Blend_Mod`      | `WORLD\EXPANSION01\DOODADS\THEEXODAR\PASSIVEDOODADS\LIGHT_SCONCES\EXODAR_SCONCE_MAGENTA.M2`
 | `6`   | `5`   | `Blend_Mod2x`    | `World\GENERIC\GNOME\PASSIVE DOODADS\GNOMEMACHINE\GnomeSubwayGlass.m2`
