@@ -33,7 +33,7 @@ For M2s without header flag `0x08` set, the `M2Material` `blendingMode` is looke
 
 ## M2 Fog Modes
 
-Typically, fog modes are selected based on the blending mode (see below). In the case where the M2 header flag `0x02` is set, fog mode `0` is always selected.
+Typically, fog modes are selected based on the blending mode (see below). In the case where the `M2Material` flag `0x02` is set, fog mode `0` is always selected.
 
 | Fog Mode | Action
 |----------|---------------------------------
