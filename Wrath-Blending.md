@@ -19,6 +19,7 @@ When blending is enabled, Wrath of the Lich King always uses `FUNC_ADD` for the 
 
 ### Default Mapping Table
 
-| Value | State | Name          | Example
-|-------|-------|---------------|-----------------------------------------------------------------------
-| 6     | 5     | `Blend_Mod2x` | `World\GENERIC\GNOME\PASSIVE DOODADS\GNOMEMACHINE\GnomeSubwayGlass.m2`
+| Value | State | Name             | Example
+|-------|-------|------------------|-----------------------------------------------------------------------
+| 1     | 1     | `Blend_AlphaKey` |
+| 6     | 5     | `Blend_Mod2x`    | `World\GENERIC\GNOME\PASSIVE DOODADS\GNOMEMACHINE\GnomeSubwayGlass.m2`
