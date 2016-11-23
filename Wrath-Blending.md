@@ -33,11 +33,11 @@ For M2s without header flag `0x08` set, the `M2Material` `blendingMode` is looke
 
 ## M2 Fog Modes
 
-Typically, fog modes are selected based on the blending mode (see below). In the case where the `M2Material` flag `0x02` is set, fog mode `0` is always selected.
+Typically, fog modes are selected based on the blending mode (see below).
 
 | Fog Mode | Action
 |----------|---------------------------------
-| `0`      | Disable fog completely
+| `0`      | Disable fog logic in the shader
 | `1`      | ? no override ?
 | `2`      | Override fog color to `0x000000` (black)
 | `3`      | Override fog color to `0xFFFFFF` (white)
@@ -49,7 +49,9 @@ Typically, fog modes are selected based on the blending mode (see below). In the
 
 Because blending modes change how color is applied, fog color needs to be taken into account for more interesting blending modes.
 
-The client maps blending modes to fog modes with the `s_fogModeList` table.
+If `M2Material` flag `0x02` is set, fog mode `0` (ie disabled) is always selected.
+
+If `M2Material` flag `0x02` is not set, the client maps blending modes to fog modes with the `s_fogModeList` table.
 
 | On-Disk Blending Mode Value | State | State Name       | Fog Mode
 |-----------------------------|-------|------------------|----------
@@ -68,15 +70,17 @@ The client maps blending modes to fog modes with the `s_fogModeList` table.
 Typically, lighting modes are selected based on the blending mode (see below).
 
 | Lighting Mode | Action
-|---------------| --------------------------------------
+|---------------|---------------------------------------
 | `0`           | Disables lighting logic in the shader
 | `1`           | Enables lighting logic in the shader
 
 ### Selecting Lighting Mode
 
-The client appears to forcibly disable directional lighting logic in the shader for `Blend_Mod` and `Blend_Mod2x`, but keeps directional lighting enabled for all other blending modes.
+If `M2Material` flag `0x01` is set, lighting mode `0` (ie disabled) is always selected.
 
-The client maps blending modes to lighting modes using the `s_shadedList` table.
+If `M2Material` flag `0x01 is not set, the client maps blending modes to lighting modes using the `s_shadedList` table.
+
+The client appears to forcibly disable directional lighting logic in the shader for `Blend_Mod` and `Blend_Mod2x`, but keeps directional lighting enabled for all other blending modes.
 
 | On-Disk Blending Mode Value | State | State Name       | Lighting Mode
 |-----------------------------|-------|------------------|---------------
