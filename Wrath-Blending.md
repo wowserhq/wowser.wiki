@@ -45,7 +45,7 @@ Typically, fog modes are selected based on the blending mode (see below).
 | `5`      | ? related to submerged camera ?
 | `6`      | ? related to liquid plane ?
 
-### Selecting Fog Mode
+### Selecting M2 Fog Mode
 
 Because blending modes change how color is applied, fog color needs to be taken into account for more interesting blending modes.
 
@@ -74,7 +74,7 @@ Typically, lighting modes are selected based on the blending mode (see below).
 | `0`           | Disables lighting logic in the shader
 | `1`           | Enables lighting logic in the shader
 
-### Selecting Lighting Mode
+### Selecting M2 Lighting Mode
 
 If `M2Material` flag `0x01` is set, lighting mode `0` (ie disabled) is always selected.
 
