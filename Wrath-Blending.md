@@ -35,6 +35,10 @@ For M2s without header flag `0x08` set, the `M2Material` `blendingMode` is looke
 
 Because blending modes change how color is applied, fog color needs to be taken into account for more interesting blending modes. The client does this with the `s_fogModeList` table.
 
-| On-Disk Blending Mode Value | State | State Name  | Fog Mode | Action
-|-----------------------------|-------|-------------|----------|---------------------------------
-| `4`                         | `3`   | `Blend_Add` | 2        | Override fog color to `0x000000`
+| On-Disk Blending Mode Value | State | State Name    | Fog Mode | Action
+|-----------------------------|-------|---------------|----------|---------------------------------
+| `4`                         | `3`   | `Blend_Add`   | `2`      | Override fog color to `0x000000` (black)
+| `5`                         | `4`   | `Blend_Mod`   | `3`*     | Override fog color to `0xFFFFFF` (white)
+| `6`                         | `5`   | `Blend_Mod2x` | `4`*     | Override fog color to `0x808080` (half white)
+
+`*` indicates theory, not tested
