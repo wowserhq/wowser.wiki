@@ -60,3 +60,28 @@ Because blending modes change how color is applied, fog color needs to be taken 
 | `6`                         | `5`   | `Blend_Mod2x`    | `4`
 
 `*` indicates theory, not tested
+
+## M2 Lighting Modes
+
+Typically, lighting modes are selected based on the blending mode (see below).
+
+| Lighting Mode | Action
+|---------------| --------------------------------------
+| `0`           | Disables lighting logic in the shader
+| `1`           | Enables lighting logic in the shader
+
+### Mapping Blending Mode to Lighting Mode
+
+The client appears to forcibly disable directional lighting logic in the shader for `Blend_Mod` and `Blend_Mod2x`, but keeps directional lighting enabled for all other blending modes.
+
+| On-Disk Blending Mode Value | State | State Name       | Lighting Mode
+|-----------------------------|-------|------------------|---------------
+| `0`                         | `0`   | `Blend_Opaque`   | `1` *
+| `1`                         | `1`   | `Blend_AlphaKey` | `1` *
+| `2`                         | `2`   | `Blend_Alpha`    | `1` *
+| `3`                         | ?     | ?                | `1` *
+| `4`                         | `3`   | `Blend_Add`      | `1` *
+| `5`                         | `4`   | `Blend_Mod`      | `0` *
+| `6`                         | `5`   | `Blend_Mod2x`    | `0` *
+
+`*` indicates theory, not tested
