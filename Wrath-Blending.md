@@ -38,12 +38,12 @@ Typically, fog modes are selected based on the blending mode (see below). In the
 | Fog Mode | Action
 |----------|---------------------------------
 | `0`      | Disable fog completely
-| `1`      | ?
+| `1`      | ? no override ?
 | `2`      | Override fog color to `0x000000` (black)
 | `3`      | Override fog color to `0xFFFFFF` (white)
 | `4`      | Override fog color to `0x808080` (half white)
-| `5`      | ? related to submerged camera
-| `6`      | ? related to liquid plane
+| `5`      | ? related to submerged camera ?
+| `6`      | ? related to liquid plane ?
 
 ### Mapping Blending Mode to Fog Mode
 
