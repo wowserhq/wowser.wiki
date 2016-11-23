@@ -78,7 +78,7 @@ Typically, lighting modes are selected based on the blending mode (see below).
 
 If `M2Material` flag `0x01` is set, lighting mode `0` (ie disabled) is always selected.
 
-If `M2Material` flag `0x01 is not set, the client maps blending modes to lighting modes using the `s_shadedList` table.
+If `M2Material` flag `0x01` is not set, the client maps blending modes to lighting modes using the `s_shadedList` table.
 
 The client appears to forcibly disable directional lighting logic in the shader for `Blend_Mod` and `Blend_Mod2x`, but keeps directional lighting enabled for all other blending modes.
 
