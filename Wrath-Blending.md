@@ -70,9 +70,9 @@ If `M2Material` flag `0x02` is not set, the client maps blending modes to fog mo
 Typically, lighting modes are selected based on the blending mode (see below).
 
 | Lighting Mode | Action
-|---------------|---------------------------------------
-| `0`           | Disable lighting logic in the shader
-| `1`           | Enable lighting logic in the shader
+|---------------|-----------------------------------------------------------------------------
+| `0`           | Disable global lighting logic in the shader (does not impact emissive term)
+| `1`           | Enable global lighting logic in the shader
 
 ### Selecting M2 Lighting Mode
 
