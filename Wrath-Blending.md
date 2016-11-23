@@ -89,7 +89,9 @@ The client appears to forcibly disable directional lighting logic in the shader 
 | `2`                         | `2`   | `Blend_Alpha`    | `1` *
 | `3`                         | ?     | ?                | `1` *
 | `4`                         | `3`   | `Blend_Add`      | `1` *
-| `5`                         | `4`   | `Blend_Mod`      | `0` *
+| `5`                         | `4`   | `Blend_Mod`      | `0`
 | `6`                         | `5`   | `Blend_Mod2x`    | `0` *
 
 `*` indicates theory, not tested
+
+* Confirmed `5` to `0` mapping using `EXODAR_SCONCE_MAGENTA.M2`. Material idx `1` has an on-disk blending mode value of `5` and material flags of `0x10`. Given the material flags, it would be expected to have global lighting logic enabled in the shader. It does not, which is explained by the table above.
