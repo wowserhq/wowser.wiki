@@ -45,7 +45,7 @@ Typically, fog modes are selected based on the blending mode (see below). In the
 | `5`      | ? related to submerged camera ?
 | `6`      | ? related to liquid plane ?
 
-### Mapping Blending Mode to Fog Mode
+### Selecting Fog Mode
 
 Because blending modes change how color is applied, fog color needs to be taken into account for more interesting blending modes.
 
@@ -72,7 +72,7 @@ Typically, lighting modes are selected based on the blending mode (see below).
 | `0`           | Disables lighting logic in the shader
 | `1`           | Enables lighting logic in the shader
 
-### Mapping Blending Mode to Lighting Mode
+### Selecting Lighting Mode
 
 The client appears to forcibly disable directional lighting logic in the shader for `Blend_Mod` and `Blend_Mod2x`, but keeps directional lighting enabled for all other blending modes.
 
