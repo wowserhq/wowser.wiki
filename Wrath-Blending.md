@@ -2,6 +2,8 @@
 
 When blending is enabled, Wrath of the Lich King always uses `FUNC_ADD` for the blending equation.
 
+Note that Wrath of the Lich King does not use separate blending functions for alpha blending. Later client expansions do appear to make use of separate alpha blending, though.
+
 | State | Name                   | Src                    | Dest                     | Comment                     |
 |-------|------------------------|------------------------|--------------------------|-----------------------------|
 | `0`   | `Blend_Opaque`         | `ONE`                  | `ZERO`                   | Blending disabled           |
