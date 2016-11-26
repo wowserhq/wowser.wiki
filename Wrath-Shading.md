@@ -98,7 +98,7 @@ result.rgb = mix(result.rgb, fogColor.rgb, fogFactor);
 * `c10` - a `vec4` containing `sunDiffuse`
 * `c11` - a `vec4` containing `sunAmbient`
 * `c12` - a `vec4` containing `sunDir`
-* `c28` - unknown (involved in lighting)
+* `c28` - unknown (involved in lighting) - c28.w is texture weight from the texture weight animation tracks
 * `c29` - a `vec4` that, at least in some cases, comes out of the color animation tracks in the M2
 * `c30` - a `vec4` containing `fogParams` (see fog section)
 
