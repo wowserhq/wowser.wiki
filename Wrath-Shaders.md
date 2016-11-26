@@ -1,5 +1,7 @@
 This page includes the most basic permute of every shader present in 3.3.5a.
 
+Note that the D3D9 shaders (SM3) still include fog logic in the most basic permute. OpenGL shaders (ARBFP1) do not.
+
 # M2 Pixel Shaders
 
 ## Combiners_Opaque
