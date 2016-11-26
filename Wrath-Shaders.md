@@ -19,6 +19,20 @@ END
 
 ## Combiners_Mod
 
+### Direct3D 9
+
+```
+ps_3_0
+dcl_color v0
+dcl_texcoord v1.xy
+dcl_fog v2.x
+dcl_2d s0
+texld r0, v1, s0
+mul oC0.w, r0.w, v0.w
+mad r0.xyz, r0, v0, -c2
+mad oC0.xyz, v2.x, r0, c2
+```
+
 ### OpenGL
 
 ```
