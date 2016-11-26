@@ -84,6 +84,22 @@ END
 
 ### Direct3D 9
 
+```
+ps_3_0
+dcl_color v0
+dcl_texcoord v1.xy
+dcl_texcoord1 v2.xy
+dcl_fog v3.x
+dcl_2d s0
+dcl_2d s1
+texld r0, v1, s0
+texld r1, v2, s1
+mad oC0.w, v0.w, r0.w, r1.w
+mad r0.xyz, v0, r0, r1
+add r0.xyz, r0, -c2
+mad oC0.xyz, v3.x, r0, c2
+```
+
 ### OpenGL
 
 ```
