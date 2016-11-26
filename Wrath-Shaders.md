@@ -1,5 +1,19 @@
 # M2 Pixel Shaders
 
+## Combiners_Mod_Add
+
+```
+!!ARBfp1.0
+OPTION ARB_fog_linear;
+
+TEMP R0;
+TEMP R1;
+TEX R1, fragment.texcoord[1], texture[1], 2D;
+TEX R0, fragment.texcoord[0], texture[0], 2D;
+MAD result.color, R0, fragment.color.primary, R1;
+END
+```
+
 ## Combiners_Mod_Mod2x
 
 ```
