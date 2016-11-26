@@ -2,6 +2,10 @@
 
 ## Combiners_Mod_Add
 
+### Direct3D 9
+
+### OpenGL
+
 ```
 !!ARBfp1.0
 OPTION ARB_fog_linear;
@@ -15,6 +19,10 @@ END
 ```
 
 ## Combiners_Mod_Mod2x
+
+### Direct3D 9
+
+### OpenGL
 
 ```
 !!ARBfp1.0
