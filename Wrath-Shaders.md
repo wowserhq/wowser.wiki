@@ -1,4 +1,49 @@
+This page includes the most basic permute of every shader present in 3.3.5a.
+
 # M2 Pixel Shaders
+
+## Combiners_Opaque
+
+### OpenGL
+
+```
+!!ARBfp1.0
+OPTION ARB_fog_linear;
+
+TEMP R0;
+TEX R0.xyz, fragment.texcoord[0], texture[0], 2D;
+MUL result.color.xyz, R0, fragment.color.primary;
+MOV result.color.w, fragment.color.primary;
+END
+```
+
+## Combiners_Mod
+
+### OpenGL
+
+```
+!!ARBfp1.0
+OPTION ARB_fog_linear;
+
+TEMP R0;
+TEX R0, fragment.texcoord[0], texture[0], 2D;
+MUL result.color, R0, fragment.color.primary;
+END
+```
+
+## Combiners_Add
+
+### OpenGL
+
+```
+!!ARBfp1.0
+OPTION ARB_fog_linear;
+
+TEMP R0;
+TEX R0, fragment.texcoord[0], texture[0], 2D;
+ADD result.color, fragment.color.primary, R0;
+END
+```
 
 ## Combiners_Opaque_Mod2x
 
