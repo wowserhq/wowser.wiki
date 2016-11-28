@@ -158,3 +158,32 @@ MUL result.color.xyz, R0, c[0].x;
 MUL result.color.w, R0, c[0].x;
 END
 ```
+
+# Liquid Pixel Shaders
+
+## psLiquidWater
+
+### Direct3D 9
+
+```
+ps_3_0
+def c0, 0.25, 0, 0, 0
+dcl_color v0
+dcl_color1 v1.xyz
+dcl_texcoord v2.xy
+dcl_texcoord1 v3.xy
+dcl_fog v4.x
+dcl_2d s0
+dcl_2d s1
+add r0.xyz, c0.x, v1
+texld r1, v3, s1
+mul r0.xyz, r0, r1.w
+texld r2, v2, s0
+mul r3.w, r2.w, v0.w
+mad r3.xyz, v0, r2, r1
+mov r0.w, c0.y
+add r0, r0, r3
+add r0.xyz, r0, -c4
+mov oC0.w, r0.w
+mad oC0.xyz, v4.x, r0, c4
+```
