@@ -159,6 +159,27 @@ MUL result.color.w, R0, c[0].x;
 END
 ```
 
+# WMO Pixel Shaders
+
+## MapObjDiffuse
+
+### Direct3D 9
+
+```
+ps_3_0
+def c0, 2, 0, 0, 0
+dcl_color v0
+dcl_texcoord v1.xy
+dcl_fog v2.x
+dcl_2d s0
+texld r0, v1, s0
+mul oC0.w, r0.w, v0.w
+mul r0.xyz, r0, v0
+mov r1.xyz, c2
+mad r0.xyz, r0, c0.x, -r1
+mad oC0.xyz, v2.x, r0, c2
+```
+
 # Liquid Pixel Shaders
 
 ## psLiquidWater
