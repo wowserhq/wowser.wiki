@@ -187,3 +187,20 @@ add r0.xyz, r0, -c4
 mov oC0.w, r0.w
 mad oC0.xyz, v4.x, r0, c4
 ```
+
+## psLiquidMagma
+
+### Direct3D 9
+
+```
+ps_3_0
+def c0, 1, 0, 0, 0
+dcl_color v0.xyz
+dcl_texcoord v1.xy
+dcl_fog v2.x
+dcl_2d s0
+texld r0, v1, s0
+mad r0.xyz, v0, r0, -c4
+mad oC0.xyz, v2.x, r0, c4
+mov oC0.w, c0.x
+```
