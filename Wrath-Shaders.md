@@ -302,12 +302,12 @@ mov oC0.w, c0.x
 
 ## Buffer Format
 
-* `s0`: Sampler for original (pre-glow) frame buffer
-* `s1`: Sampler for blurred (pre-glow) frame buffer
-
 ## FFXGlow
 
 ### Direct3D 9
+
+* `s0`: Sampler for original (pre-glow) frame buffer
+* `s1`: Sampler for blurred (pre-glow) frame buffer
 
 ```
 ps_2_0
