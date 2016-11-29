@@ -325,3 +325,25 @@ mad r0.xyz, r0, v0.w, r2
 mov r0.w, c0.x
 mov oC0, r0
 ```
+
+### OpenGL
+
+* `texture[0]`: Sampler for original frame buffer
+* `texture[1]`: Sampler for gaussian blurred frame buffer
+
+```
+!!ARBfp1.0
+
+PARAM c[1] = { { 1 } };
+TEMP R0;
+TEMP R1;
+TEMP R2;
+TEX R0.xyz, fragment.texcoord[0], texture[0], 2D;
+TEX R1.xyz, fragment.texcoord[1], texture[1], 2D;
+ADD R2.xyz, R1, -R0;
+MAD R0.xyz, fragment.color.primary.z, R2, R0;
+MUL R1.xyz, R1, R1;
+MAD result.color.xyz, R1, fragment.color.primary.w, R0;
+MOV result.color.w, c[0].x;
+END
+```
