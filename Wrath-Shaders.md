@@ -188,6 +188,10 @@ mad oC0.xyz, v2.x, r0, c2
 
 # Liquid Pixel Shaders
 
+## Buffer Format
+
+* `c4`: `vec4(fogColor.rgb, unk)`
+
 ## psLiquidWater
 
 ### Direct3D 9
