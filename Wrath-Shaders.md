@@ -306,8 +306,8 @@ mov oC0.w, c0.x
 
 ### Direct3D 9
 
-* `s0`: Sampler for original (pre-glow) frame buffer
-* `s1`: Sampler for blurred (pre-glow) frame buffer
+* `s0`: Sampler for original frame buffer
+* `s1`: Sampler for gaussian blurred frame buffer
 
 ```
 ps_2_0
