@@ -186,6 +186,63 @@ mad r0.xyz, r0, c0.x, -r1
 mad oC0.xyz, v2.x, r0, c2
 ```
 
+# Liquid Vertex Shaders
+
+## Buffer Format
+
+## vsLiquidWater
+
+```
+vs_3_0
+def c11, 0, 1, 0, 0
+dcl_position v0
+dcl_normal v1
+dcl_color v2
+dcl_texcoord v3
+dcl_texcoord1 v4
+dcl_position o0
+dcl_color o1
+dcl_color1 o2
+dcl_texcoord o3.xy
+dcl_texcoord1 o4.xy
+dcl_fog o5.x
+mul r0, c6, v0.y
+mad r0, v0.x, c5, r0
+mad r0, v0.z, c7, r0
+add r0, r0, c8
+mul r1, r0.y, c1
+mad r1, r0.x, c0, r1
+mad r1, r0.z, c2, r1
+mad o0, r0.w, c3, r1
+mul r1.xy, c10, v3.y
+mad r1.xy, v3.x, c9, r1
+add o4.xy, r1, c12
+mul r1.xy, c14, v4.y
+mad r1.xy, v4.x, c13, r1
+add o3.xy, r1, c16
+mad r0.w, r0.z, c4.x, c4.y
+max r0.w, r0.w, c11.x
+pow r1.x, r0.w, c4.z
+min o5.x, r1.x, c11.y
+mul r1.xyz, c6, v1.y
+mad r1.xyz, v1.x, c5, r1
+mad r1.xyz, v1.z, c7, r1
+dp3_sat r0.w, -c33, r1
+mov r2.xyz, c35
+mad r2.xyz, r2, r0.w, c34
+mov r2.w, c11.y
+mul o1, r2, v2
+dp3 r0.w, r0, r0
+rsq r0.w, r0.w
+mad r0.xyz, r0, r0.w, c33
+nrm r2.xyz, r0
+dp3 r0.x, -r2, r1
+max r0.x, r0.x, c11.x
+pow r1.x, r0.x, c36.w
+mul o2.xyz, r1.x, c36
+mov o2.w, c11.y
+```
+
 # Liquid Pixel Shaders
 
 ## Buffer Format
