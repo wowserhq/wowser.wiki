@@ -190,6 +190,8 @@ mad oC0.xyz, v2.x, r0, c2
 
 ## Buffer Format
 
+* `c33`: `vec4(lightDir.xyz, padding)` (lightDir is transformed by view matrix before upload to GPU)
+
 ## vsLiquidWater
 
 ### Direct3D 9
