@@ -4,6 +4,12 @@ Note that the D3D9 shaders (SM3) still include fog logic in the most basic permu
 
 # M2 Pixel Shaders
 
+## Buffer Format
+
+* `c0`: ?
+* `c1`: ?
+* `c2`: `vec4(fogColor.rgb, unk)`
+
 ## Combiners_Opaque
 
 ### OpenGL
