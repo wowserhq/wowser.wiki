@@ -297,3 +297,31 @@ mad r0.xyz, v0, r0, -c4
 mad oC0.xyz, v2.x, r0, c4
 mov oC0.w, c0.x
 ```
+
+# Glow Pixel Shaders
+
+## Buffer Format
+
+* `s0`: Sampler for original (pre-glow) frame buffer
+* `s1`: Sampler for blurred (pre-glow) frame buffer
+
+## FFXGlow
+
+### Direct3D 9
+
+```
+ps_2_0
+def c0, 1, 0, 0, 0
+dcl t0.xy
+dcl t1.xy
+dcl v0
+dcl_2d s0
+dcl_2d s1
+texld r0, t0, s0
+texld r1, t1, s1
+lrp r2.xyz, v0.z, r1, r0
+mul r0.xyz, r1, r1
+mad r0.xyz, r0, v0.w, r2
+mov r0.w, c0.x
+mov oC0, r0
+```
