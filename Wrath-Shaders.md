@@ -298,6 +298,31 @@ mad oC0.xyz, v2.x, r0, c4
 mov oC0.w, c0.x
 ```
 
+# Gaussian Pixel Shaders
+
+## Buffer Format
+
+## FFXGauss4
+
+### OpenGL
+
+```
+!!ARBfp1.0
+
+PARAM c[1] = { { 0.125, 0.375 } };
+TEMP R0;
+TEMP R1;
+TEX R0, fragment.texcoord[1], texture[1], 2D;
+MUL R1, R0, c[0].y;
+TEX R0, fragment.texcoord[0], texture[0], 2D;
+MAD R1, R0, c[0].x, R1;
+TEX R0, fragment.texcoord[2], texture[2], 2D;
+MAD R1, R0, c[0].y, R1;
+TEX R0, fragment.texcoord[3], texture[3], 2D;
+MAD result.color, R0, c[0].x, R1;
+END
+```
+
 # Glow Pixel Shaders
 
 ## Buffer Format
